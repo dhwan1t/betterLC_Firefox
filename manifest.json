@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "BetterLC",
+  "version": "1.2",
+  "description": "Chrome extension to unlock leetcode company tags.",
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "betterlc@local",
+      "strict_min_version": "109.0"
+    }
+  },
+
+  "action": {
+    "default_icon": "resources/icon.png",
+    "default_popup": "popup.html",
+    "default_title": "BetterLC - Unlock leetcode company tags"
+  },
+
+  "content_scripts": [
+    {
+      "css": ["scripts/index.css"],
+      "js": ["scripts/index.js"],
+      "matches": ["https://leetcode.com/problems/*"]
+    }
+  ],
+
+  "content_security_policy": {
+  "extension_pages": "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self';"
+},
+
+  "host_permissions": ["https://leetcode.com/problems/*"],
+
+  "icons": {
+    "128": "resources/icon.png",
+    "16": "resources/icon.png",
+    "48": "resources/icon.png"
+  },
+
+  "web_accessible_resources": [
+    {
+      "matches": ["https://leetcode.com/*"],
+      "resources": ["resources/icon.png", "resources/data.json"]
+    }
+  ]
+}
